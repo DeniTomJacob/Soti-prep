@@ -1,0 +1,15 @@
+def rem(lst: list[int]) -> list[int]:
+    uni = []
+    for i in lst:
+        if i not in uni:
+            uni.append(i)
+
+    l, r = 0, len(uni)-1
+    while l < r:
+        uni[l], uni[r] = uni[r], uni[l]
+        l += 1
+        r -= 1
+
+    return uni
+lst = list(map(int, input("Enter numbers separated by space: ").split()))
+print(rem(lst))
